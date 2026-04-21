@@ -1,0 +1,74 @@
+name: memory_reel
+description: AI Memory Reel Generator - Turn your memories into cinematic stories.
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # State Management
+  flutter_riverpod: ^2.5.1
+  riverpod_annotation: ^2.3.5
+  # RevenueCat: add when ready - purchases_flutter: ^8.0.0+
+
+  # Navigation
+  go_router: ^13.2.0
+
+  # Networking
+  dio: ^5.4.3
+  retrofit: ^4.1.0
+
+  # Auth
+  supabase_flutter: ^2.5.0
+
+  # Media
+  image_picker: ^1.1.2
+  # video_player and chewie: add back when real backend video URLs are ready
+  flutter_image_compress: ^2.3.0
+
+  # UI & Animations
+  flutter_animate: ^4.5.0
+  lottie: ^3.1.2
+  shimmer: ^3.0.0
+  cached_network_image: ^3.3.1
+  flutter_svg: ^2.0.10+1
+  google_fonts: ^6.1.0
+
+  # Storage & Local DB
+  shared_preferences: ^2.2.3
+  hive_flutter: ^1.1.0
+  path_provider: ^2.1.3
+
+  # Share & Download
+  share_plus: ^9.0.0
+  saver_gallery: ^3.0.3
+
+  # Utilities
+  intl: ^0.19.0
+  uuid: ^4.4.0
+  permission_handler: ^11.3.1
+  connectivity_plus: ^6.0.3
+  flutter_local_notifications: ^17.2.2
+
+  cupertino_icons: ^1.0.6
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
+  build_runner: ^2.4.9
+  riverpod_generator: ^2.4.0
+  retrofit_generator: ^8.1.0
+  hive_generator: ^2.0.1
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/images/
+    - assets/icons/
+    - assets/animations/
