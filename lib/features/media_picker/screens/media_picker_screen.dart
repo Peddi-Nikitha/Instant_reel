@@ -4,42 +4,7 @@ import 'package:go_router/go_router.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/routes/app_router.dart';
 import '../../../shared/models/mood_model.dart';
-
-// Static mock media item
-class _MockMedia {
-  final String id;
-  final bool isVideo;
-  final Color color;
-  final String emoji;
-
-  const _MockMedia({
-    required this.id,
-    required this.isVideo,
-    required this.color,
-    required this.emoji,
-  });
-}
-
-final _mockMediaList = [
-  _MockMedia(id: '1',  isVideo: false, color: const Color(0xFF2D1F3A), emoji: '🌅'),
-  _MockMedia(id: '2',  isVideo: false, color: const Color(0xFF1A2D2A), emoji: '🌿'),
-  _MockMedia(id: '3',  isVideo: true,  color: const Color(0xFF1F1A2D), emoji: '🎬'),
-  _MockMedia(id: '4',  isVideo: false, color: const Color(0xFF2D2A1A), emoji: '🌸'),
-  _MockMedia(id: '5',  isVideo: false, color: const Color(0xFF1A1F2D), emoji: '🏔️'),
-  _MockMedia(id: '6',  isVideo: true,  color: const Color(0xFF2D1A1A), emoji: '🎭'),
-  _MockMedia(id: '7',  isVideo: false, color: const Color(0xFF1A2A1F), emoji: '🌊'),
-  _MockMedia(id: '8',  isVideo: false, color: const Color(0xFF2A1A2D), emoji: '🌙'),
-  _MockMedia(id: '9',  isVideo: false, color: const Color(0xFF2D2D1A), emoji: '☀️'),
-  _MockMedia(id: '10', isVideo: true,  color: const Color(0xFF1A2D1A), emoji: '🎵'),
-  _MockMedia(id: '11', isVideo: false, color: const Color(0xFF2A1F1A), emoji: '🏠'),
-  _MockMedia(id: '12', isVideo: false, color: const Color(0xFF1A1A2D), emoji: '🎉'),
-  _MockMedia(id: '13', isVideo: false, color: const Color(0xFF2D1A2A), emoji: '🥂'),
-  _MockMedia(id: '14', isVideo: true,  color: const Color(0xFF1F2D1A), emoji: '💃'),
-  _MockMedia(id: '15', isVideo: false, color: const Color(0xFF2A2D1A), emoji: '🌺'),
-  _MockMedia(id: '16', isVideo: false, color: const Color(0xFF1A2D2D), emoji: '⛅'),
-  _MockMedia(id: '17', isVideo: false, color: const Color(0xFF2D1F1A), emoji: '🎂'),
-  _MockMedia(id: '18', isVideo: true,  color: const Color(0xFF1A1F1A), emoji: '🤝'),
-];
+import '../../../shared/data/demo_gallery_items.dart';
 
 class MediaPickerScreen extends StatefulWidget {
   final String selectedMood;
@@ -149,8 +114,9 @@ class _MediaPickerScreenState extends State<MediaPickerScreen> {
                   ],
                 ),
                 Text(
-                  'Select up to 20 photos & videos  •  ${_selected.length} selected',
-                  style: const TextStyle(color: AppColors.textMuted, fontSize: 12),
+                  'Wedding, trip & travel samples  •  ${_selected.length} selected',
+                  style:
+                      const TextStyle(color: AppColors.textMuted, fontSize: 12),
                 ),
               ],
             ),
@@ -176,9 +142,9 @@ class _MediaPickerScreenState extends State<MediaPickerScreen> {
         crossAxisSpacing: 2,
         mainAxisSpacing: 2,
       ),
-      itemCount: _mockMediaList.length,
+      itemCount: demoGalleryItems.length,
       itemBuilder: (context, index) {
-        final item = _mockMediaList[index];
+        final item = demoGalleryItems[index];
         final isSelected = _selected.contains(item.id);
         final selectionIndex = _selected.toList().indexOf(item.id);
 
@@ -187,16 +153,38 @@ class _MediaPickerScreenState extends State<MediaPickerScreen> {
           child: Stack(
             fit: StackFit.expand,
             children: [
-              // Placeholder colored tile
               AnimatedContainer(
                 duration: const Duration(milliseconds: 200),
-                color: isSelected
-                    ? Color.lerp(item.color, _mood.primaryColor, 0.3)
-                    : item.color,
-                child: Center(
-                  child: Text(
-                    item.emoji,
-                    style: const TextStyle(fontSize: 34),
+                decoration: BoxDecoration(
+                  border: isSelected
+                      ? Border.all(color: _mood.primaryColor, width: 2)
+                      : null,
+                ),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(2),
+                  child: Stack(
+                    fit: StackFit.expand,
+                    children: [
+                      Image.network(
+                        item.imageUrl,
+                        fit: BoxFit.cover,
+                        filterQuality: FilterQuality.medium,
+                        errorBuilder: (context, error, stackTrace) {
+                          return Container(
+                            color: AppColors.surfaceElevated,
+                            alignment: Alignment.center,
+                            child: const Icon(
+                              Icons.broken_image_outlined,
+                              color: AppColors.textMuted,
+                            ),
+                          );
+                        },
+                      ),
+                      const DecoratedBox(
+                        decoration:
+                            BoxDecoration(gradient: AppColors.cinematicOverlay),
+                      ),
+                    ],
                   ),
                 ),
               ),
@@ -207,14 +195,50 @@ class _MediaPickerScreenState extends State<MediaPickerScreen> {
                   color: _mood.primaryColor.withAlpha(60),
                 ),
 
-              // Video badge
-              if (item.isVideo)
-                const Positioned(
-                  bottom: 6,
-                  left: 6,
-                  child: Icon(Icons.play_circle_filled_rounded,
-                      color: Colors.white70, size: 20),
+              Positioned(
+                bottom: 6,
+                left: 6,
+                child: Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                  decoration: BoxDecoration(
+                    color: Colors.black.withValues(alpha: 0.5),
+                    borderRadius: BorderRadius.circular(999),
+                  ),
+                  child: Text(
+                    item.category,
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 10,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
                 ),
+              ),
+
+              Positioned(
+                right: 6,
+                bottom: 6,
+                child: Container(
+                  constraints: const BoxConstraints(maxWidth: 80),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
+                  decoration: BoxDecoration(
+                    color: Colors.black.withValues(alpha: 0.55),
+                    borderRadius: BorderRadius.circular(999),
+                  ),
+                  child: Text(
+                    item.title,
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 10,
+                      fontWeight: FontWeight.w500,
+                    ),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+              ),
 
               // Selection number badge
               Positioned(
@@ -228,9 +252,7 @@ class _MediaPickerScreenState extends State<MediaPickerScreen> {
                     shape: BoxShape.circle,
                     color: isSelected ? _mood.primaryColor : Colors.black45,
                     border: Border.all(
-                      color: isSelected
-                          ? _mood.primaryColor
-                          : Colors.white54,
+                      color: isSelected ? _mood.primaryColor : Colors.white54,
                       width: 1.5,
                     ),
                   ),
@@ -320,7 +342,8 @@ class _MediaPickerScreenState extends State<MediaPickerScreen> {
                     ),
                   ),
                   SizedBox(width: 6),
-                  Icon(Icons.arrow_forward_rounded, color: Colors.black, size: 18),
+                  Icon(Icons.arrow_forward_rounded,
+                      color: Colors.black, size: 18),
                 ],
               ),
             ),

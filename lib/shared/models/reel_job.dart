@@ -15,6 +15,8 @@ class ReelJob {
   final String title;
   final String voiceStyle;
   final String musicGenre;
+  final String customPrompt;
+  final bool useAiVoice;
   final ReelJobStatus status;
   final double progress;
   final String? reelUrl;
@@ -29,6 +31,8 @@ class ReelJob {
     required this.title,
     required this.voiceStyle,
     required this.musicGenre,
+    this.customPrompt = '',
+    this.useAiVoice = true,
     this.status = ReelJobStatus.pending,
     this.progress = 0.0,
     this.reelUrl,
@@ -44,6 +48,8 @@ class ReelJob {
     String? title,
     String? voiceStyle,
     String? musicGenre,
+    String? customPrompt,
+    bool? useAiVoice,
     ReelJobStatus? status,
     double? progress,
     String? reelUrl,
@@ -58,6 +64,8 @@ class ReelJob {
       title: title ?? this.title,
       voiceStyle: voiceStyle ?? this.voiceStyle,
       musicGenre: musicGenre ?? this.musicGenre,
+      customPrompt: customPrompt ?? this.customPrompt,
+      useAiVoice: useAiVoice ?? this.useAiVoice,
       status: status ?? this.status,
       progress: progress ?? this.progress,
       reelUrl: reelUrl ?? this.reelUrl,
@@ -74,6 +82,8 @@ class ReelJob {
         'title': title,
         'voice_style': voiceStyle,
         'music_genre': musicGenre,
+        'custom_prompt': customPrompt,
+        'use_ai_voice': useAiVoice,
         'status': status.name,
         'progress': progress,
         'reel_url': reelUrl,
@@ -89,6 +99,8 @@ class ReelJob {
         title: json['title'] as String,
         voiceStyle: json['voice_style'] as String,
         musicGenre: json['music_genre'] as String,
+        customPrompt: json['custom_prompt'] as String? ?? '',
+        useAiVoice: json['use_ai_voice'] as bool? ?? true,
         status: ReelJobStatus.values.firstWhere(
           (e) => e.name == json['status'],
           orElse: () => ReelJobStatus.pending,
